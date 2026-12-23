@@ -625,6 +625,345 @@ html, body {
     white-space: normal !important;
 }
 
+
+/* Linha dos 2 botões de Check List abaixo do contador */
+.linha-checklists {
+    flex-basis: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 55px;
+    margin-top: 8px;
+}
+
+.btn-checklist-capa {
+    background: transparent;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-checklist-capa:hover,
+.btn-checklist-capa:focus-visible {
+    transform: translateY(-2px) scale(1.04);
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.55));
+    outline: none;
+}
+
+.cl-icone-capa {
+    display: block;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.cl-label-capa {
+    display: block;
+    font-size: 10px;
+    color: #ffd700;
+    font-weight: bold;
+    font-family: sans-serif;
+    text-transform: uppercase;
+    margin-top: 5px;
+    line-height: 1.25;
+}
+
+/* Modal de Checklist (isolado com box-sizing próprio) */
+.cl-overlay,
+.cl-overlay * {
+    box-sizing: border-box;
+}
+
+.cl-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 9999999;
+    font-family: sans-serif;
+}
+
+.cl-modal {
+    background: #0a0a0a;
+    color: #fff;
+    border: 2px solid var(--cl-cor, #FFD700);
+    box-shadow: 0 0 28px var(--cl-sombra, rgba(255, 215, 0, 0.28));
+    border-radius: 14px;
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cl-header {
+    padding: 18px 18px 12px;
+    border-bottom: 1px solid #222;
+    text-align: center;
+}
+
+.cl-header h2 {
+    margin: 0 0 6px;
+    color: var(--cl-cor, #FFD700);
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cl-sub {
+    margin: 0 0 12px;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+
+.cl-topo-link {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 7px 14px;
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid #3b82f6;
+    color: #7dd3fc;
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.cl-topo-link:hover {
+    background: rgba(59, 130, 246, 0.3);
+}
+
+.cl-progresso-wrap {
+    width: 100%;
+    height: 8px;
+    background: #1f2937;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 6px 0 8px;
+}
+
+.cl-progresso-barra {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--cl-cor, #FFD700), #39FF14);
+    transition: width 0.25s ease;
+}
+
+.cl-controles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+}
+
+.cl-status-txt {
+    color: #39FF14;
+    font-weight: bold;
+}
+
+.cl-acoes-grupo {
+    display: flex;
+    gap: 6px;
+}
+
+.cl-mini-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background: #111827;
+    color: #e2e8f0;
+    font-size: 0.75rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cl-mini-btn.ativo {
+    border-color: var(--cl-cor, #FFD700);
+    color: var(--cl-cor, #FFD700);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.cl-mini-btn.limpar {
+    border-color: #7f1d1d;
+    color: #fca5a5;
+}
+
+.cl-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    flex: 1;
+}
+
+.cl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    background: #121212;
+    transition: border-color 0.2s, opacity 0.2s, background 0.2s;
+}
+
+.cl-item.feito {
+    border-color: rgba(57, 255, 20, 0.45);
+    background: rgba(57, 255, 20, 0.06);
+}
+
+.cl-item.feito .cl-texto {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.cl-check {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin-top: 2px;
+    accent-color: #39FF14;
+    cursor: pointer;
+}
+
+.cl-conteudo {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.cl-num {
+    display: inline-block;
+    background: #1f2937;
+    color: var(--cl-cor, #FFD700);
+    font-weight: bold;
+    font-size: 0.76rem;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+}
+
+.cl-label {
+    cursor: pointer;
+    display: block;
+}
+
+.cl-link-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    background: #1e293b;
+    border: 1px solid #3b82f6;
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: bold;
+    word-break: break-word;
+}
+
+.cl-link-btn:hover {
+    background: #1d4ed8;
+    color: #fff;
+}
+
+.cl-detalhes {
+    margin-top: 8px;
+    padding: 9px 11px;
+    border-left: 3px solid #f59e0b;
+    background: rgba(245, 158, 11, 0.08);
+    border-radius: 0 7px 7px 0;
+    font-size: 0.8rem;
+    color: #fde68a;
+    line-height: 1.45;
+}
+
+.cl-detalhes p {
+    margin: 0 0 5px;
+}
+
+.cl-detalhes p:last-child {
+    margin-bottom: 0;
+}
+
+.cl-alerta {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ef4444;
+    background: rgba(239, 68, 68, 0.09);
+    text-align: left;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #fecaca;
+}
+
+.cl-alerta strong {
+    color: #f87171;
+}
+
+.cl-rodape-info {
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #141414;
+    border: 1px solid #262626;
+    font-size: 0.76rem;
+    color: #94a3b8;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.cl-footer {
+    padding: 12px 16px 16px;
+    border-top: 1px solid #222;
+}
+
+.cl-btn-fechar {
+    width: 100%;
+    padding: 13px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background: var(--cl-cor, #FFD700);
+    color: #000;
+    cursor: pointer;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.cl-vazio {
+    text-align: center;
+    padding: 24px 10px;
+    color: #39FF14;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 480px) {
+    .linha-checklists {
+        gap: 32px;
+    }
+    .cl-header h2 {
+        font-size: 1rem;
+    }
+    .cl-conteudo {
+        font-size: 0.85rem;
+    }
+}
+
     </style>
 </head>
 <body onclick="handleInteraction()">
@@ -837,17 +1176,30 @@ html, body {
         <div style="font-size: 10px; color: #ffd700; font-weight: bold; font-family: sans-serif; text-transform: uppercase; margin-top: 5px;">Manual<br>da<br>Plataforma</div>
     </div>
 
-<div style="text-align: center; flex: 2; min-width: 120px;"> 
-    <span style="color: orange; font-size: 0.75em; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;"><span class="alvo-mosquito">Acessos</span> ao <span class="alvo-mosquito">Sistema</span></span><br>
-    <span style="color: #39FF14; font-size: 1.4em; font-weight: 900; font-family: monospace; text-shadow: 0 0 10px rgba(57, 255, 20, 0.4); display: inline-block; margin-top: 5px;" id="contador-global-seas">...</span>
-</div>
+    <div style="text-align: center; flex: 2; min-width: 120px;"> 
+        <span style="color: orange; font-size: 0.75em; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;"><span class="alvo-mosquito">Acessos</span> ao <span class="alvo-mosquito">Sistema</span></span><br>
+        <span style="color: #39FF14; font-size: 1.4em; font-weight: 900; font-family: monospace; text-shadow: 0 0 10px rgba(57, 255, 20, 0.4); display: inline-block; margin-top: 5px;" id="contador-global-seas">...</span>
+    </div>
     
     <div class="btn-manual" onclick="abrirDesistentes()" style="text-align: center; flex: 1; min-width: 60px;">
         <div style="font-size: 30px; line-height: 1;">📜</div>
         <div style="font-size: 10px; color: #ffd700; font-weight: bold; font-family: sans-serif; text-transform: uppercase; margin-top: 5px;">Lista<br>de<br>Desistentes</div>
     </div>
-<div style="display: flex; align-items: center; gap: 60px; margin-top: 15px;">
+
+    <!-- NOVA LINHA: CHECK LISTS (ABAIXO DO CONTADOR) -->
+    <div class="linha-checklists">
+        <button type="button" class="btn-manual btn-checklist-capa" onclick="abrirChecklistDocumentos()">
+            <span class="cl-icone-capa">📋</span>
+            <span class="cl-label-capa">Check List<br>Documentos<br>Admissão</span>
+        </button>
+
+        <button type="button" class="btn-manual btn-checklist-capa" onclick="abrirChecklistExames()">
+            <span class="cl-icone-capa">🩺</span>
+            <span class="cl-label-capa">Check List<br>Exames<br>Necessários</span>
+        </button>
     </div>
+
+</div>
 
 
 <!-- BLOCO 1 (4 Grupos) -->
@@ -6234,6 +6586,280 @@ Os números <span style='color:purple;'><b>roxos</b></span> representam as pesso
     document.getElementById('btn-fechar-manual').onclick = () => {
         overlay.remove();
     };
+}
+
+
+// ============================================================
+// CHECK LISTS: DOCUMENTOS DE ADMISSÃO E EXAMES NECESSÁRIOS
+// ============================================================
+
+const LINK_PORTAL_SEAS_DOCS = "https://www.seas.ce.gov.br/79476-2/";
+
+const ITENS_DOCUMENTOS_ADMISSAO = [
+    { num: "1",    texto: "Ficha para cadastro no Sistema de Gestão de Pessoas (SGP).", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "1.1",  texto: "Comprovante de titularidade da conta-corrente constando o número da Conta e Agência do Banco Bradesco." },
+    { num: "2",    texto: "Cédula de Identidade (Ex: RG ou Carteira de Identidade Nacional — CIN)." },
+    { num: "2.1",  texto: "Documento comprobatório de mudança de nome, CASO tenha ocorrido APÓS o ato de inscrição do concurso." },
+    { num: "3",    texto: "Comprovante de situação cadastral no CPF e Extrato do PIS/PASEP.", url: "https://servicos.receita.fazenda.gov.br/servicos/cpf/consultasituacao/consultapublica.asp", labelLink: "Consultar CPF (Receita Federal)" },
+    { num: "4",    texto: "Currículo Completo." },
+    { num: "5",    texto: "Certidão de Casamento ou União Estável, se houver." },
+    { num: "5.1",  texto: "Cédula de Identidade do(a) cônjuge, se houver (Ex: RG ou Carteira de Identidade Nacional — CIN)." },
+    { num: "6",    texto: "Comprovante de residência atualizado (últimos 60 dias)." },
+    { num: "7",    texto: "Certidão de alistamento militar / reservista / dispensa — frente e verso (sexo masculino)." },
+    { num: "8",    texto: "Título de Eleitor (frente e verso)." },
+    { num: "9",    texto: "Certidão de Quitação Eleitoral expedida pela Justiça Eleitoral (TSE).", url: "https://www.tse.jus.br/servicos-eleitorais/autoatendimento-eleitoral#/certidoes-eleitor", labelLink: "Emitir no site do TSE" },
+    { num: "10",   texto: "Termo de Ciência Sobre os Regimes de Previdência Social e Complementar Vigentes no Estado do Ceará.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "11",   texto: "Declaração de bens e valores que constituam patrimônio e, se casado(a), a do cônjuge com dados, até a data da posse.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "12",   texto: "Certidão Negativa Judicial Criminal do Poder Judiciário do Estado do Ceará de primeiro grau (da comarca de Fortaleza).", url: "https://sirece.tjce.jus.br/sirece-web/nova/solicitacao.jsf", labelLink: "Emitir no TJCE (SIRECE)" },
+    { num: "12.1", texto: "Caso resida ou tenha residido fora do município de Fortaleza nos últimos 5 anos, anexar a Certidão Judicial Negativa Criminal do Poder Judiciário (1º grau/instância) das comarcas dos municípios resididos." },
+    { num: "13",   texto: "Atestado de Antecedentes Criminais (SSPDS-CE).", url: "https://sistemas.sspds.ce.gov.br/AtestadoAntecedentes/", labelLink: "Emitir na SSPDS-CE" },
+    { num: "13.1", texto: "Caso resida ou tenha residido fora do Estado do Ceará nos últimos 5 anos, anexar o Atestado de Antecedentes Criminais expedido pela SSPDS dos respectivos Estados resididos." },
+    { num: "14",   texto: "Certidão Judicial Criminal Negativa da Justiça Federal (Seção Judiciária do Ceará — JFCE).", url: "https://certidoes.trf5.jus.br/certidoes2022/paginas/certidaocriminal.faces", labelLink: "Emitir no TRF5 / JFCE" },
+    { num: "14.1", texto: "Caso resida ou tenha residido fora do Estado do Ceará nos últimos 5 anos, anexar a Certidão Judicial Criminal Negativa da Justiça Federal das respectivas Seções Judiciárias." },
+    { num: "15",   texto: "Certidão Narrativa de Inexistência de CNPJ vinculado a CPF (Receita Federal) OU Certidão de Vínculo de Participação em Pessoa Jurídica emitida por meio do GOV.BR / REDESIM.", url: "https://consultacnpj.redesim.gov.br/minhas-empresas", labelLink: "Acessar GOV.BR / REDESIM" },
+    { num: "16",   texto: "Certidão de não acumulação de cargo expedida pela Secretaria do Planejamento e Gestão — SEPLAG.", url: "https://webapps.seplag.ce.gov.br/cac/pages/formulario/aceitarTermos.seam", labelLink: "Emitir na SEPLAG-CE" },
+    { num: "17",   texto: "Declaração de Bens e Valores (Decreto nº 11.471, de 29/09/1975): Declaração de Imposto de Renda Completa — Pessoa Física, do ano-calendário vigente." },
+    { num: "17.1", texto: "Declaração de Bens e Valores, caso esteja dispensado de apresentar a Declaração de Imposto de Renda Pessoa Física à Receita Federal.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "18",   texto: "Declaração de que não participa de Diretoria, Gerência, Administração, Conselho Técnico ou Administrativo de empresas ou sociedades mercantis, nem é comerciante (Art. 193, VII e XV, Lei nº 9.826/1974).", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "19",   texto: "Declaração de Não-Acumulação de Cargos e Empregos Públicos.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "20",   texto: "Declaração de não ter sofrido, no exercício de função pública, penalidade incompatível com investidura no cargo de opção no Concurso." },
+    { num: "21",   texto: "Carteira de Registro do Conselho Profissional competente da categoria (Estadual/Regional) e Certidão de Regularidade para exercício profissional no Estado do Ceará." },
+    { num: "22",   texto: "EXCLUSIVO PARA CARGOS DE ENSINO SUPERIOR: diploma devidamente registrado (Serviço Social, Psicologia e/ou Pedagogia), emitido por IES reconhecida pelo MEC, frente e verso assinado e carimbado." },
+    { num: "23",   texto: "02 (duas) fotos 3x4, recentes e idênticas." },
+    { num: "24",   texto: "Formulário de Perícia Admissional + Exames (validade de 6 meses anteriores à data da perícia) — apresentar na realização da Perícia Médica.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar Formulário (SEAS)" }
+];
+
+const ITENS_EXAMES_NECESSARIOS = [
+    { num: "1.1",  texto: "Hemograma completo com plaquetas." },
+    { num: "1.2",  texto: "Coagulograma completo (com tempo de protrombina e tempo parcial de tromboplastina)." },
+    { num: "1.3",  texto: "Dosagens de glicose, ureia, creatinina, ácido úrico, AST e ALT." },
+    { num: "1.4",  texto: "Sumário de urina." },
+    { num: "1.5",  texto: "Raio-X de tórax em PA com laudo." },
+    { num: "1.6",  texto: "Eletrocardiograma com laudo." },
+    { num: "1.7",  texto: "Eletroencefalograma com laudo." },
+    { num: "1.8",  texto: "Audiometria." },
+    { num: "1.9",  texto: "Exame oftalmológico (acuidade visual, tonometria, senso cromático, fundo de olho e biomicroscopia)." },
+    {
+        num: "1.10",
+        texto: "Exame toxicológico (do cabelo), entregue no momento em envelope devidamente lacrado pelo laboratório.",
+        detalhes: [
+            "a) Deve ser de “larga janela de detecção” para substâncias entorpecentes ilícitas, com resultado negativo para o período mínimo de 90 (noventa) dias anteriores à coleta.",
+            "b) Deve ser feito em laboratório especializado, exclusivamente com amostra de cabelos ou pelos doados pelo candidato, com coleta, encaminhamento e contraprova padronizados.",
+            "c) Em caso de resultado positivo para uma ou mais substâncias ilícitas, o candidato será considerado NÃO APTO.",
+            "d) O resultado tem caráter confidencial e fica restrito à avaliação da Perícia Médica do Estado."
+        ]
+    },
+    { num: "1.11", texto: "Laudo de sanidade mental (atestado por psiquiatra)." }
+];
+
+function abrirModalChecklist(cfg) {
+    if (document.getElementById(cfg.id)) return;
+
+    const esc = (s) => String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    const lerMarcados = () => {
+        try {
+            const salvo = JSON.parse(localStorage.getItem(cfg.storageKey) || "{}");
+            return (salvo && typeof salvo === "object") ? salvo : {};
+        } catch {
+            return {};
+        }
+    };
+
+    const salvarMarcados = (obj) => {
+        try {
+            localStorage.setItem(cfg.storageKey, JSON.stringify(obj));
+        } catch {
+            // Ignora falha em modo privado/restrito
+        }
+    };
+
+    let marcados = lerMarcados();
+    let modoFiltro = "todos"; // "todos" | "faltam"
+
+    const overlay = document.createElement("div");
+    overlay.id = cfg.id;
+    overlay.className = "cl-overlay";
+    overlay.style.setProperty("--cl-cor", cfg.cor);
+    overlay.style.setProperty("--cl-sombra", cfg.sombra);
+
+    const linkTopoHTML = cfg.linkTopo
+        ? `<a class="cl-topo-link" href="${esc(cfg.linkTopo.url)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(cfg.linkTopo.label)}</a>`
+        : "";
+
+    overlay.innerHTML = `
+        <div class="cl-modal" role="dialog" aria-modal="true" aria-label="${esc(cfg.titulo)}">
+            <div class="cl-header">
+                <h2>${esc(cfg.titulo)}</h2>
+                <p class="cl-sub">${esc(cfg.subtitulo)}</p>
+                ${linkTopoHTML}
+                <div class="cl-progresso-wrap">
+                    <div class="cl-progresso-barra"></div>
+                </div>
+                <div class="cl-controles">
+                    <span class="cl-status-txt">0 / ${cfg.itens.length} concluídos</span>
+                    <div class="cl-acoes-grupo">
+                        <button type="button" class="cl-mini-btn ativo" data-filtro="todos">Todos</button>
+                        <button type="button" class="cl-mini-btn" data-filtro="faltam">Faltam</button>
+                        <button type="button" class="cl-mini-btn limpar" data-acao="limpar">Limpar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="cl-body"></div>
+            <div class="cl-footer">
+                <button type="button" class="cl-btn-fechar">FECHAR CHECK LIST</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const elBody = overlay.querySelector(".cl-body");
+    const elBarra = overlay.querySelector(".cl-progresso-barra");
+    const elStatus = overlay.querySelector(".cl-status-txt");
+
+    const atualizarProgresso = () => {
+        const feitos = cfg.itens.filter((item) => Boolean(marcados[item.num])).length;
+        const pct = cfg.itens.length ? Math.round((feitos / cfg.itens.length) * 100) : 0;
+        elBarra.style.width = `${pct}%`;
+        elStatus.textContent = `${feitos} / ${cfg.itens.length} concluídos (${pct}%)`;
+    };
+
+    const renderizarLista = () => {
+        const visiveis = modoFiltro === "faltam"
+            ? cfg.itens.filter((item) => !marcados[item.num])
+            : cfg.itens;
+
+        let html = "";
+
+        if (visiveis.length === 0) {
+            html = `<div class="cl-vazio">🎉 Tudo marcado! Nenhum item pendente nesta lista.</div>`;
+        } else {
+            html = visiveis.map((item) => {
+                const checked = Boolean(marcados[item.num]);
+                const inputId = `${cfg.id}-item-${item.num.replace(/\./g, "-")}`;
+                const detalhesHTML = item.detalhes
+                    ? `<div class="cl-detalhes">${item.detalhes.map((d) => `<p>${esc(d)}</p>`).join("")}</div>`
+                    : "";
+                const linkHTML = item.url
+                    ? `<a class="cl-link-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(item.labelLink || "Abrir link oficial")}</a>`
+                    : "";
+
+                return `
+                    <div class="cl-item ${checked ? "feito" : ""}" data-num="${esc(item.num)}">
+                        <input id="${inputId}" class="cl-check" type="checkbox" ${checked ? "checked" : ""}>
+                        <div class="cl-conteudo">
+                            <label class="cl-label" for="${inputId}">
+                                <span class="cl-num">${esc(item.num)}</span><span class="cl-texto">${esc(item.texto)}</span>
+                            </label>
+                            ${detalhesHTML}
+                            ${linkHTML}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        if (cfg.extraHTML) html += cfg.extraHTML;
+        elBody.innerHTML = html;
+        atualizarProgresso();
+    };
+
+    elBody.addEventListener("change", (e) => {
+        if (!e.target.classList.contains("cl-check")) return;
+        const card = e.target.closest(".cl-item");
+        if (!card) return;
+        const num = card.getAttribute("data-num");
+        if (e.target.checked) {
+            marcados[num] = true;
+            card.classList.add("feito");
+        } else {
+            delete marcados[num];
+            card.classList.remove("feito");
+        }
+        salvarMarcados(marcados);
+        atualizarProgresso();
+        if (modoFiltro === "faltam") renderizarLista();
+    });
+
+    overlay.querySelectorAll("[data-filtro]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            modoFiltro = btn.getAttribute("data-filtro");
+            overlay.querySelectorAll("[data-filtro]").forEach((b) => b.classList.toggle("ativo", b === btn));
+            renderizarLista();
+        });
+    });
+
+    overlay.querySelector("[data-acao='limpar']").addEventListener("click", () => {
+        if (confirm("Desmarcar todos os itens desta lista?")) {
+            marcados = {};
+            salvarMarcados(marcados);
+            renderizarLista();
+        }
+    });
+
+    const onEsc = (e) => {
+        if (e.key === "Escape") fechar();
+    };
+    const fechar = () => {
+        document.removeEventListener("keydown", onEsc);
+        overlay.remove();
+    };
+
+    document.addEventListener("keydown", onEsc);
+    overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) fechar();
+    });
+    overlay.querySelector(".cl-btn-fechar").addEventListener("click", fechar);
+
+    renderizarLista();
+}
+
+function abrirChecklistDocumentos() {
+    abrirModalChecklist({
+        id: "overlay-checklist-docs",
+        storageKey: "seas_checklist_documentos_v1",
+        titulo: "📋 Check List — Documentos de Admissão",
+        subtitulo: "Baseado no Checklist da SEAS (Analista Socioeducativo). Marque o que já separou:",
+        cor: "#FFD700",
+        sombra: "rgba(255, 215, 0, 0.28)",
+        linkTopo: { url: LINK_PORTAL_SEAS_DOCS, label: "Página de Formulários Oficiais (SEAS)" },
+        itens: ITENS_DOCUMENTOS_ADMISSAO,
+        extraHTML: `
+            <div class="cl-rodape-info">
+                <b>Em caso de dúvidas, entre em contato com a SEAS</b><br> Av. Oliveira Paiva, 941, Cidade dos Funcionários • CEP 60.822-130<br>
+                Fortaleza / CE • Fone: (85) 3101.2021
+            </div>
+        `
+    });
+}
+
+function abrirChecklistExames() {
+    abrirModalChecklist({
+        id: "overlay-checklist-exames",
+        storageKey: "seas_checklist_exames_v1",
+        titulo: "🩺 Check List — Exames Necessários",
+        subtitulo: "Lista de exames para contratação/perícia.",
+        cor: "#39FF14",
+        sombra: "rgba(57, 255, 20, 0.25)",
+        linkTopo: { url: LINK_PORTAL_SEAS_DOCS, label: "Formulário de Perícia Admissional (SEAS)" },
+        itens: ITENS_EXAMES_NECESSARIOS,
+        extraHTML: `
+            <div class="cl-alerta">
+                <strong>Obs. 01:</strong> A SEAS não subsidia nenhum desses exames e, por razões éticas, não indica médicos, laboratórios ou clínicas.<br><br>
+                <strong>Obs. 02:</strong> Todos os exames devem ser recentes (validade de até 6 meses anteriores à data da perícia, conforme item 24 do checklist documental). No dia agendado, leve exames, laudos, imagens e atestados.<br><br>
+                <strong>Atenção:</strong> Será considerado desistente o candidato que não se apresentar no prazo, forma e local previstos no ato de convocação.
+            </div>
+            <div class="cl-rodape-info">
+                Referência do comunicado de exames: <b>Fortaleza, 25 de junho de 2025</b> (Roberto Bassan Peixoto — Superintendente SEAS). Confira sempre o ato da sua convocação atual.
+            </div>
+        `
+    });
 }
 
 function abrirDesistentes() {
