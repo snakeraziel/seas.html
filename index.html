@@ -6639,17 +6639,7 @@ const ITENS_EXAMES_NECESSARIOS = [
     { num: "1.7",  texto: "Eletroencefalograma com laudo." },
     { num: "1.8",  texto: "Audiometria." },
     { num: "1.9",  texto: "Exame oftalmológico (acuidade visual, tonometria, senso cromático, fundo de olho e biomicroscopia)." },
-    {
-        num: "1.10",
-        texto: "Exame toxicológico (do cabelo), entregue no momento em envelope devidamente lacrado pelo laboratório.",
-        detalhes: [
-            "a) Deve ser de “larga janela de detecção” para substâncias entorpecentes ilícitas, com resultado negativo para o período mínimo de 90 (noventa) dias anteriores à coleta.",
-            "b) Deve ser feito em laboratório especializado, exclusivamente com amostra de cabelos ou pelos doados pelo candidato, com coleta, encaminhamento e contraprova padronizados.",
-            "c) Em caso de resultado positivo para uma ou mais substâncias ilícitas, o candidato será considerado NÃO APTO.",
-            "d) O resultado tem caráter confidencial e fica restrito à avaliação da Perícia Médica do Estado."
-        ]
-    },
-    { num: "1.11", texto: "Laudo de sanidade mental (atestado por psiquiatra)." }
+    { num: "1.10", texto: "Laudo de sanidade mental (atestado por psiquiatra)." }
 ];
 
 function abrirModalChecklist(cfg) {
@@ -6852,7 +6842,7 @@ function abrirChecklistExames() {
         extraHTML: `
             <div class="cl-alerta">
                 <strong>Obs. 01:</strong> A SEAS não subsidia nenhum desses exames e, por razões éticas, não indica médicos, laboratórios ou clínicas.<br><br>
-                <strong>Obs. 02:</strong> Todos os exames devem ser recentes (validade de até 6 meses anteriores à data da perícia, conforme item 24 do checklist documental). No dia agendado, leve exames, laudos, imagens e atestados.<br><br>
+                <strong>Obs. 02:</strong> Todos os exames devem ser recentes (validade de até 6 meses anteriores à data da perícia. No dia agendado, leve exames, laudos, imagens e atestados.<br><br>
                 <strong>Atenção:</strong> Será considerado desistente o candidato que não se apresentar no prazo, forma e local previstos no ato de convocação.
             </div>
             <div class="cl-rodape-info">
