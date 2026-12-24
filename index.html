@@ -964,6 +964,133 @@ html, body {
     }
 }
 
+
+.cl-nota {
+    margin-top: 6px;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, 0.1);
+    border-left: 2px solid #94a3b8;
+    padding: 5px 8px;
+    border-radius: 0 5px 5px 0;
+    line-height: 1.38;
+}
+
+.cl-modelo-btn {
+    cursor: pointer;
+    font-family: inherit;
+    border-color: #FFD700;
+    color: #FFD700;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.cl-modelo-btn:hover {
+    background: #FFD700;
+    color: #000;
+}
+
+.cl-suboverlay,
+.cl-suboverlay * {
+    box-sizing: border-box;
+}
+
+.cl-suboverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 10000000; /* Fica acima do modal do checklist */
+    font-family: sans-serif;
+}
+
+.cl-submodal {
+    width: 100%;
+    max-width: 680px;
+    max-height: 88vh;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 2px solid #FFD700;
+    border-radius: 14px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cl-submodal-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid #334155;
+    text-align: center;
+}
+
+.cl-submodal-header h3 {
+    margin: 0 0 4px;
+    color: #FFD700;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.cl-submodal-header p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    line-height: 1.35;
+}
+
+.cl-modelo-texto {
+    flex: 1;
+    margin: 12px 14px 0;
+    padding: 14px;
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.cl-submodal-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px 14px;
+}
+
+.cl-sub-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 11px 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.cl-sub-btn-copiar {
+    background: #39FF14;
+    color: #000;
+}
+
+.cl-sub-btn-word {
+    background: #2563eb;
+    color: #fff;
+}
+
+.cl-sub-btn-fechar {
+    background: #FFD700;
+    color: #000;
+}
+
+
     </style>
 </head>
 <body onclick="handleInteraction()">
@@ -6595,6 +6722,195 @@ Os números <span style='color:purple;'><b>roxos</b></span> representam as pesso
 
 const LINK_PORTAL_SEAS_DOCS = "https://www.seas.ce.gov.br/79476-2/";
 
+const MODELOS_DECLARACAO = {
+    bens_valores: {
+        titulo: "Modelo — Declaração de Bens e Valores (Item 16 / 16.1)",
+        subtitulo: "Copie o texto ou baixe em Word (.doc), preencha seus dados, imprima e assine. Declarantes de IRPF devem anexar também o IRPF Completo (2025 e 2026).",
+        nomeArquivo: "Modelo_Declaracao_Bens_Valores_Item16.doc",
+        texto: `ESTADO DO CEARÁ
+SECRETARIA DA PROTEÇÃO SOCIAL
+SUPERINTENDÊNCIA DO SISTEMA ESTADUAL DE ATENDIMENTO SOCIOEDUCATIVO – SEAS
+CONCURSO PÚBLICO SEAS/SEPLAG – EDITAL Nº 001/2024
+
+DECLARAÇÃO DE BENS E VALORES
+(Decreto nº 11.471, de 29 de setembro de 1975 – Itens 16 e 16.1)
+
+Eu, ______________________________________________________, nacionalidade ______________________, estado civil ______________________, portador(a) do RG/CIN nº ______________________, órgão expedidor __________, inscrito(a) no CPF sob o nº ________________________, residente e domiciliado(a) em __________________________________________________________, Município/UF: ___________________, CEP: _____________, telefone: ___________________, e-mail: ___________________________, candidato(a) habilitado(a) ao cargo de Socioeducador, para fins de posse e investidura na SEAS, DECLARO, sob as penas da lei, as informações patrimoniais abaixo (marque com "X" as opções aplicáveis):
+
+(   ) Sou declarante de Imposto de Renda Pessoa Física e anexo a Declaração Completa (Exercícios 2025 e 2026).
+(   ) Estou dispensado(a) de apresentar a Declaração de Imposto de Renda Pessoa Física à Receita Federal.
+(   ) NÃO POSSUO bens, direitos ou valores que constituam patrimônio até a presente data.
+(   ) POSSUO os bens, direitos e valores relacionados abaixo até a presente data (incluir os do cônjuge, se casado/união estável):
+
+1. Descrição: __________________________________ | Data: ___/___/____ | Valor: R$ ____________ | Titular: __________
+2. Descrição: __________________________________ | Data: ___/___/____ | Valor: R$ ____________ | Titular: __________
+3. Descrição: __________________________________ | Data: ___/___/____ | Valor: R$ ____________ | Titular: __________
+VALOR TOTAL DECLARADO: R$ ________________________
+
+Declaro que as informações acima são verdadeiras e completas, assumindo inteira responsabilidade por sua exatidão.
+
+______________________/CE, ______ de __________________ de 20____.
+
+
+____________________________________________
+Assinatura do(a) Candidato(a) – Nome legível e CPF
+
+____________________________________________
+Assinatura do(a) Cônjuge (se aplicável) – Nome legível e CPF`
+    },
+    nao_penalidade: {
+        titulo: "Modelo — Declaração de Não Penalidade (Item 19)",
+        subtitulo: "Copie o texto ou baixe em Word (.doc), preencha seus dados, imprima e assine. Confira sempre se a convocação disponibilizou formulário próprio da SEAS.",
+        nomeArquivo: "Modelo_Declaracao_Nao_Penalidade_Item19.doc",
+        texto: `ESTADO DO CEARÁ
+SECRETARIA DA PROTEÇÃO SOCIAL
+SUPERINTENDÊNCIA DO SISTEMA ESTADUAL DE ATENDIMENTO SOCIOEDUCATIVO – SEAS
+CONCURSO PÚBLICO SEAS/SEPLAG – EDITAL Nº 001/2024
+
+DECLARAÇÃO DE NÃO TER SOFRIDO PENALIDADE EM FUNÇÃO PÚBLICA
+(Checklist para Admissão – Item 19)
+
+Eu, ______________________________________________________, nacionalidade ______________________, estado civil ______________________, portador(a) do RG/CIN nº ______________________, órgão expedidor __________, inscrito(a) no CPF sob o nº ________________________, residente e domiciliado(a) em __________________________________________________________, Município/UF: ___________________, CEP: _____________, telefone: ___________________, e-mail: ___________________________, candidato(a) habilitado(a) no Concurso Público SEAS/SEPLAG (Edital nº 001/2024, DOE-CE de 27/03/2024) para o cargo de Socioeducador (lotação/regional: ___________________), DECLARO, sob as penas da lei, para os devidos fins de admissão, posse e investidura, que:
+
+NÃO SOFRI, no exercício de função pública, penalidade incompatível com a investidura no cargo de opção neste Concurso Público.
+
+Histórico de vínculo público (marque com "X"):
+(   ) Nunca exerci cargo, emprego ou função pública (efetivo, comissionado ou temporário).
+(   ) Já exerci ou exerço cargo, emprego ou função pública, sem ter sofrido penalidade incompatível com a investidura.
+      Órgão / Ente público: _______________________________________________________
+      Cargo / Função e período: ___________________________________________________
+
+Por ser expressão da verdade, firmo a presente declaração, ciente de que qualquer omissão, falsidade ou inexatidão implicará as sanções administrativas, civis e penais cabíveis, podendo inclusive acarretar a anulação do ato de nomeação ou posse.
+
+______________________/CE, ______ de __________________ de 20____.
+
+
+____________________________________________
+Assinatura do(a) Candidato(a) – Nome legível e CPF`
+    }
+};
+
+function baixarModeloWord(modelo) {
+    const esc = (s) => String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+    const escaparWord = (s) => esc(s).replace(/ {2,}/g, (m) => "&nbsp;".repeat(m.length));
+
+    const paragrafosHTML = modelo.texto
+        .split("\n")
+        .map((linha) => {
+            if (!linha.trim()) return `<p style="margin:0 0 8pt;">&nbsp;</p>`;
+            const ehTitulo = linha === linha.toUpperCase() && /[A-ZÀ-Ú]{4,}/.test(linha) && !linha.includes("___");
+            return `<p style="margin:0 0 4pt;${ehTitulo ? "text-align:center;font-weight:bold;color:#1B365D;" : "text-align:justify;"}">${escaparWord(linha)}</p>`;
+        })
+        .join("");
+
+    const docHTML = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>${esc(modelo.titulo)}</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.35; color: #1E293B; }
+</style>
+</head>
+<body>${paragrafosHTML}</body>
+</html>`;
+
+    const blob = new Blob(["\ufeff", docHTML], { type: "application/msword;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = modelo.nomeArquivo;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function abrirModeloDeclaracao(modeloId) {
+    const modelo = MODELOS_DECLARACAO[modeloId];
+    if (!modelo || document.getElementById("overlay-modelo-declaracao")) return;
+
+    const esc = (s) => String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    const sub = document.createElement("div");
+    sub.id = "overlay-modelo-declaracao";
+    sub.className = "cl-suboverlay";
+    sub.innerHTML = `
+        <div class="cl-submodal" role="dialog" aria-modal="true" aria-label="${esc(modelo.titulo)}">
+            <div class="cl-submodal-header">
+                <h3>📝 ${esc(modelo.titulo)}</h3>
+                <p>${esc(modelo.subtitulo)}</p>
+            </div>
+            <div class="cl-modelo-texto">${esc(modelo.texto)}</div>
+            <div class="cl-submodal-acoes">
+                <button type="button" class="cl-sub-btn cl-sub-btn-copiar">📋 Copiar texto</button>
+                <button type="button" class="cl-sub-btn cl-sub-btn-word">📥 Baixar Word (.doc)</button>
+                <button type="button" class="cl-sub-btn cl-sub-btn-fechar">Fechar</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(sub);
+
+    const btnCopiar = sub.querySelector(".cl-sub-btn-copiar");
+    let timerCopiar = null;
+    btnCopiar.addEventListener("click", async () => {
+        let copiou = false;
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(modelo.texto);
+                copiou = true;
+            } catch {
+                copiou = false;
+            }
+        }
+        if (!copiou) {
+            const ta = document.createElement("textarea");
+            ta.value = modelo.texto;
+            ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                copiou = document.execCommand("copy");
+            } catch {
+                copiou = false;
+            }
+            ta.remove();
+        }
+        clearTimeout(timerCopiar);
+        btnCopiar.textContent = copiou ? "✅ Copiado!" : "⚠️ Selecione e copie";
+        timerCopiar = setTimeout(() => { btnCopiar.textContent = "📋 Copiar texto"; }, 2200);
+    });
+
+    sub.querySelector(".cl-sub-btn-word").addEventListener("click", () => baixarModeloWord(modelo));
+
+    const onEsc = (e) => {
+        if (e.key === "Escape") fecharSub();
+    };
+    const fecharSub = () => {
+        clearTimeout(timerCopiar);
+        document.removeEventListener("keydown", onEsc);
+        sub.remove();
+    };
+
+    document.addEventListener("keydown", onEsc);
+    sub.addEventListener("click", (e) => {
+        if (e.target === sub) fecharSub();
+    });
+    sub.querySelector(".cl-sub-btn-fechar").addEventListener("click", fecharSub);
+}
+
 const ITENS_DOCUMENTOS_ADMISSAO = [
     { num: "1",    texto: "Ficha para cadastro no Sistema de Gestão de Pessoas (SGP).", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
     { num: "1.1",  texto: "Comprovante de titularidade da conta-corrente constando o número da Conta e Agência do Banco Bradesco." },
@@ -6604,29 +6920,55 @@ const ITENS_DOCUMENTOS_ADMISSAO = [
     { num: "4",    texto: "Currículo Completo." },
     { num: "5",    texto: "Certidão de Casamento ou União Estável, se houver." },
     { num: "5.1",  texto: "Cédula de Identidade do(a) cônjuge, se houver (Ex: RG ou Carteira de Identidade Nacional — CIN)." },
-    { num: "6",    texto: "Comprovante de residência atualizado (últimos 60 dias)." },
+    { num: "6",    texto: "Comprovante de residência atualizado (últimos 90 dias)." },
     { num: "7",    texto: "Certidão de alistamento militar / reservista / dispensa — frente e verso (sexo masculino)." },
-    { num: "8",    texto: "Título de Eleitor (frente e verso)." },
-    { num: "9",    texto: "Certidão de Quitação Eleitoral expedida pela Justiça Eleitoral (TSE).", url: "https://www.tse.jus.br/servicos-eleitorais/autoatendimento-eleitoral#/certidoes-eleitor", labelLink: "Emitir no site do TSE" },
-    { num: "10",   texto: "Termo de Ciência Sobre os Regimes de Previdência Social e Complementar Vigentes no Estado do Ceará.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
-    { num: "11",   texto: "Declaração de bens e valores que constituam patrimônio e, se casado(a), a do cônjuge com dados, até a data da posse.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
-    { num: "12",   texto: "Certidão Negativa Judicial Criminal do Poder Judiciário do Estado do Ceará de primeiro grau (da comarca de Fortaleza).", url: "https://sirece.tjce.jus.br/sirece-web/nova/solicitacao.jsf", labelLink: "Emitir no TJCE (SIRECE)" },
-    { num: "12.1", texto: "Caso resida ou tenha residido fora do município de Fortaleza nos últimos 5 anos, anexar a Certidão Judicial Negativa Criminal do Poder Judiciário (1º grau/instância) das comarcas dos municípios resididos." },
-    { num: "13",   texto: "Atestado de Antecedentes Criminais (SSPDS-CE).", url: "https://sistemas.sspds.ce.gov.br/AtestadoAntecedentes/", labelLink: "Emitir na SSPDS-CE" },
-    { num: "13.1", texto: "Caso resida ou tenha residido fora do Estado do Ceará nos últimos 5 anos, anexar o Atestado de Antecedentes Criminais expedido pela SSPDS dos respectivos Estados resididos." },
-    { num: "14",   texto: "Certidão Judicial Criminal Negativa da Justiça Federal (Seção Judiciária do Ceará — JFCE).", url: "https://certidoes.trf5.jus.br/certidoes2022/paginas/certidaocriminal.faces", labelLink: "Emitir no TRF5 / JFCE" },
-    { num: "14.1", texto: "Caso resida ou tenha residido fora do Estado do Ceará nos últimos 5 anos, anexar a Certidão Judicial Criminal Negativa da Justiça Federal das respectivas Seções Judiciárias." },
-    { num: "15",   texto: "Certidão Narrativa de Inexistência de CNPJ vinculado a CPF (Receita Federal) OU Certidão de Vínculo de Participação em Pessoa Jurídica emitida por meio do GOV.BR / REDESIM.", url: "https://consultacnpj.redesim.gov.br/minhas-empresas", labelLink: "Acessar GOV.BR / REDESIM" },
-    { num: "16",   texto: "Certidão de não acumulação de cargo expedida pela Secretaria do Planejamento e Gestão — SEPLAG.", url: "https://webapps.seplag.ce.gov.br/cac/pages/formulario/aceitarTermos.seam", labelLink: "Emitir na SEPLAG-CE" },
-    { num: "17",   texto: "Declaração de Bens e Valores (Decreto nº 11.471, de 29/09/1975): Declaração de Imposto de Renda Completa — Pessoa Física, do ano-calendário vigente." },
-    { num: "17.1", texto: "Declaração de Bens e Valores, caso esteja dispensado de apresentar a Declaração de Imposto de Renda Pessoa Física à Receita Federal.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
-    { num: "18",   texto: "Declaração de que não participa de Diretoria, Gerência, Administração, Conselho Técnico ou Administrativo de empresas ou sociedades mercantis, nem é comerciante (Art. 193, VII e XV, Lei nº 9.826/1974).", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
-    { num: "19",   texto: "Declaração de Não-Acumulação de Cargos e Empregos Públicos.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
-    { num: "20",   texto: "Declaração de não ter sofrido, no exercício de função pública, penalidade incompatível com investidura no cargo de opção no Concurso." },
-    { num: "21",   texto: "Carteira de Registro do Conselho Profissional competente da categoria (Estadual/Regional) e Certidão de Regularidade para exercício profissional no Estado do Ceará." },
-    { num: "22",   texto: "EXCLUSIVO PARA CARGOS DE ENSINO SUPERIOR: diploma devidamente registrado (Serviço Social, Psicologia e/ou Pedagogia), emitido por IES reconhecida pelo MEC, frente e verso assinado e carimbado." },
-    { num: "23",   texto: "02 (duas) fotos 3x4, recentes e idênticas." },
-    { num: "24",   texto: "Formulário de Perícia Admissional + Exames (validade de 6 meses anteriores à data da perícia) — apresentar na realização da Perícia Médica.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar Formulário (SEAS)" }
+    { num: "8",    texto: "Título Eleitoral e/ou Certidão de Quitação expedida pela Justiça Eleitoral.", url: "https://www.tse.jus.br/servicos-eleitorais/autoatendimento-eleitoral#/certidoes-eleitor", labelLink: "Emitir no site do TSE" },
+    { num: "9",    texto: "Termo de Ciência Sobre os Regimes de Previdência Social e Complementar Vigentes no Estado do Ceará.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "10",   texto: "Declaração de bens e valores que constituam patrimônio e, se casado(a), a do cônjuge com dados, até a data da posse.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "11",   texto: "Certidão Negativa Judicial Criminal do Poder Judiciário do Estado do Ceará de primeiro grau (da comarca de Fortaleza).", url: "https://sirece.tjce.jus.br/sirece-web/nova/solicitacao.jsf", labelLink: "Emitir no TJCE (SIRECE)" },
+    {
+        num: "11.1",
+        texto: "Caso resida ou tenha residido fora do município de Fortaleza nos últimos 5 anos, anexar a Certidão Judicial Negativa Criminal do Poder Judiciário (1º grau/instância) das comarcas dos municípios resididos.",
+        url: "https://sirece.tjce.jus.br/sirece-web/nova/solicitacao.jsf",
+        labelLink: "Emitir no TJCE (comarcas do CE)",
+        nota: "Este link atende municípios do Ceará. Se residiu em outro Estado, emita no Tribunal de Justiça (TJ) do respectivo Estado."
+    },
+    { num: "12",   texto: "Atestado de Antecedentes Criminais (Secretaria da Segurança Pública e Defesa Social do Estado do Ceará — SSPDS-CE).", url: "https://sistemas.sspds.ce.gov.br/AtestadoAntecedentes/", labelLink: "Emitir na SSPDS-CE" },
+    {
+        num: "12.1",
+        texto: "Caso resida ou tenha residido fora do Estado do Ceará nos últimos 5 anos, anexar o Atestado de Antecedentes Criminais expedido pela SSPDS dos respectivos Estados resididos.",
+        nota: "Não há link único: o portal da SSPDS-CE cobre apenas o Ceará. Se residiu fora, emita na SSP ou Polícia Civil do respectivo Estado."
+    },
+    { num: "13",   texto: "Certidão Judicial Criminal Negativa da Justiça Federal (Seção Judiciária do Ceará — JFCE).", url: "https://certidoes.trf5.jus.br/certidoes2022/paginas/certidaocriminal.faces", labelLink: "Emitir no TRF5 / JFCE" },
+    {
+        num: "13.1",
+        texto: "Caso resida ou tenha residido fora do Estado do Ceará nos últimos 5 anos, anexar a Certidão Judicial Criminal Negativa da Justiça Federal dos respectivos Estados (Seções Judiciárias dos respectivos Estados resididos).",
+        url: "https://certidoes.trf5.jus.br/certidoes2022/",
+        labelLink: "Emitir no TRF5 (CE, PE, PB, RN, AL, SE)",
+        nota: "O TRF5 cobre apenas CE, PE, PB, RN, AL e SE. Para outros Estados, emita no TRF da região correspondente (TRF1, TRF2, TRF3, TRF4 ou TRF6)."
+    },
+    { num: "14",   texto: "Certidão Narrativa de Inexistência de CNPJ vinculado a CPF (Delegacia da Receita Federal) OU Certidão de Vínculo de Participação em Pessoa Jurídica emitida por meio do GOV.BR / REDESIM.", url: "https://consultacnpj.redesim.gov.br/minhas-empresas", labelLink: "Acessar GOV.BR / REDESIM" },
+    { num: "15",   texto: "Certidão de não acumulação de cargo expedida pela Secretaria do Planejamento e Gestão — SEPLAG.", url: "https://webapps.seplag.ce.gov.br/cac/pages/formulario/aceitarTermos.seam", labelLink: "Emitir na SEPLAG-CE" },
+    {
+        num: "16",
+        texto: "Declaração de Bens e Valores que constituem o seu patrimônio, conforme Decreto nº 11.471, de 29/09/1975 (Declaração de Imposto de Renda Completa — Pessoa Física, Exercício 2025 e 2026).",
+        modeloId: "bens_valores",
+        labelLink: "Modelo de Declaração",
+        nota: "Quem declara IRPF deve anexar a Declaração Completa da Receita Federal (2025 e 2026). O botão acima oferece o modelo editável de apoio."
+    },
+    { num: "16.1", texto: "Declaração de Bens e Valores que constituem o seu patrimônio, caso esteja dispensado de apresentar a Declaração de Imposto de Renda Pessoa Física à Receita Federal.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "17",   texto: "Declaração de que não participa de Diretoria, Gerência, Administração, Conselho Técnico ou Administrativo de Empresas ou Sociedades Mercantis; nem é comerciante (Art. 193, incisos VII e XV, da Lei nº 9.826 de 14/05/1974).", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "18",   texto: "Declaração de Não-Acumulação de Cargos e Empregos Públicos.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    {
+        num: "19",
+        texto: "Declaração de não ter sofrido, no exercício de função pública, penalidade incompatível com investidura no cargo de opção no Concurso.",
+        modeloId: "nao_penalidade",
+        labelLink: "Modelo de Declaração"
+    },
+    { num: "20",   texto: "Termo de Conhecimento e de Compromisso — Código de Ética e Conduta da Administração Pública Estadual.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar no Portal SEAS" },
+    { num: "21",   texto: "Certificado de Conclusão de Ensino Médio ou diploma de curso de nível superior devidamente registrado no MEC, de conformidade com a legislação vigente (original e cópia, conforme item 18 do Edital nº 001/2024, DOE-CE de 27/03/2024)." },
+    { num: "22",   texto: "02 (duas) fotos 3x4, recentes e idênticas." },
+    { num: "23",   texto: "Formulário de Perícia Admissional + Exames (validade de 6 meses anteriores à data da perícia) — apresentar na realização da Perícia Médica.", url: LINK_PORTAL_SEAS_DOCS, labelLink: "Baixar Formulário (SEAS)" }
 ];
 
 const ITENS_EXAMES_NECESSARIOS = [
@@ -6736,9 +7078,14 @@ function abrirModalChecklist(cfg) {
                 const detalhesHTML = item.detalhes
                     ? `<div class="cl-detalhes">${item.detalhes.map((d) => `<p>${esc(d)}</p>`).join("")}</div>`
                     : "";
-                const linkHTML = item.url
-                    ? `<a class="cl-link-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(item.labelLink || "Abrir link oficial")}</a>`
+                const notaHTML = item.nota
+                    ? `<div class="cl-nota">${esc(item.nota)}</div>`
                     : "";
+                const acaoHTML = item.modeloId
+                    ? `<button type="button" class="cl-link-btn cl-modelo-btn" data-modelo="${esc(item.modeloId)}">📝 ${esc(item.labelLink || "Modelo de Declaração")}</button>`
+                    : item.url
+                        ? `<a class="cl-link-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(item.labelLink || "Abrir link oficial")}</a>`
+                        : "";
 
                 return `
                     <div class="cl-item ${checked ? "feito" : ""}" data-num="${esc(item.num)}">
@@ -6748,7 +7095,8 @@ function abrirModalChecklist(cfg) {
                                 <span class="cl-num">${esc(item.num)}</span><span class="cl-texto">${esc(item.texto)}</span>
                             </label>
                             ${detalhesHTML}
-                            ${linkHTML}
+                            ${notaHTML}
+                            ${acaoHTML}
                         </div>
                     </div>
                 `;
@@ -6777,6 +7125,13 @@ function abrirModalChecklist(cfg) {
         if (modoFiltro === "faltam") renderizarLista();
     });
 
+    elBody.addEventListener("click", (e) => {
+        const btnModelo = e.target.closest("[data-modelo]");
+        if (btnModelo) {
+            abrirModeloDeclaracao(btnModelo.getAttribute("data-modelo"));
+        }
+    });
+
     overlay.querySelectorAll("[data-filtro]").forEach((btn) => {
         btn.addEventListener("click", () => {
             modoFiltro = btn.getAttribute("data-filtro");
@@ -6794,7 +7149,8 @@ function abrirModalChecklist(cfg) {
     });
 
     const onEsc = (e) => {
-        if (e.key === "Escape") fechar();
+        // Se a janelinha de Modelo estiver aberta por cima, deixa o Esc fechar só ela primeiro
+        if (e.key === "Escape" && !document.querySelector(".cl-suboverlay")) fechar();
     };
     const fechar = () => {
         document.removeEventListener("keydown", onEsc);
@@ -6813,17 +7169,17 @@ function abrirModalChecklist(cfg) {
 function abrirChecklistDocumentos() {
     abrirModalChecklist({
         id: "overlay-checklist-docs",
-        storageKey: "seas_checklist_documentos_v1",
+        storageKey: "seas_checklist_documentos_v2",
         titulo: "📋 Check List — Documentos de Admissão",
-        subtitulo: "Baseado no Checklist da SEAS (Analista Socioeducativo). Marque o que já separou:",
+        subtitulo: "Checklist oficial SEAS/SEPLAG para Socioeducador. Marque o que já separou.",
         cor: "#FFD700",
         sombra: "rgba(255, 215, 0, 0.28)",
         linkTopo: { url: LINK_PORTAL_SEAS_DOCS, label: "Página de Formulários Oficiais (SEAS)" },
         itens: ITENS_DOCUMENTOS_ADMISSAO,
         extraHTML: `
             <div class="cl-rodape-info">
-                <b>Em caso de dúvidas, entre em contato com a SEAS</b><br> Av. Oliveira Paiva, 941, Cidade dos Funcionários • CEP 60.822-130<br>
-                Fortaleza / CE • Fone: (85) 3101.2021
+                <b>SEAS</b> — Av. Oliveira Paiva, 941, Bloco A — Cidade dos Funcionários • CEP 60822-130<br>
+                Fortaleza-CE • Fone: (85) 3125.8291
             </div>
         `
     });
@@ -6832,7 +7188,7 @@ function abrirChecklistDocumentos() {
 function abrirChecklistExames() {
     abrirModalChecklist({
         id: "overlay-checklist-exames",
-        storageKey: "seas_checklist_exames_v1",
+        storageKey: "seas_checklist_exames_v2",
         titulo: "🩺 Check List — Exames Necessários",
         subtitulo: "Lista de exames para contratação/perícia.",
         cor: "#39FF14",
@@ -6842,7 +7198,7 @@ function abrirChecklistExames() {
         extraHTML: `
             <div class="cl-alerta">
                 <strong>Obs. 01:</strong> A SEAS não subsidia nenhum desses exames e, por razões éticas, não indica médicos, laboratórios ou clínicas.<br><br>
-                <strong>Obs. 02:</strong> Todos os exames devem ser recentes (validade de até 6 meses anteriores à data da perícia. No dia agendado, leve exames, laudos, imagens e atestados.<br><br>
+                <strong>Obs. 02:</strong> Todos os exames devem ser recentes (validade de até 6 meses anteriores à data da perícia). No dia agendado, leve exames, laudos, imagens e atestados.<br><br>
                 <strong>Atenção:</strong> Será considerado desistente o candidato que não se apresentar no prazo, forma e local previstos no ato de convocação.
             </div>
             <div class="cl-rodape-info">
@@ -6851,6 +7207,7 @@ function abrirChecklistExames() {
         `
     });
 }
+
 
 function abrirDesistentes() {
     const dataAtual = new Date();
